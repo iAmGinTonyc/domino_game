@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Счётчик очков в домино</title>
+  <link rel="stylesheet" href="domino-counter.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Кнопка "Начать заново" -->
+    <button id="reset-game" class="reset-btn hidden">Начать заново</button>
+
+    <!-- Шаг 1: Выбор количества игроков -->
+    <div id="setup-section" class="section">
+      <h1>Добро пожаловать в счётчик домино!</h1>
+      <p>Выберите количество игроков:</p>
+      <div class="player-count-buttons">
+        <button data-count="2">2 игрока</button>
+        <button data-count="3">3 игрока</button>
+        <button data-count="4">4 игрока</button>
+      </div>
+    </div>
+
+    <!-- Шаг 2: Ввод имён игроков -->
+    <div id="names-section" class="section hidden">
+      <h2>Введите имена игроков</h2>
+      <div id="names-inputs" class="names-inputs-grid"></div>
+      <button id="confirm-names">Далее</button>
+    </div>
+
+    <!-- Шаг 3: Выбор цели игры -->
+    <div id="goal-section" class="section hidden">
+      <h2>Выберите цель игры</h2>
+      <p>Кто первый достигнет цели — побеждает</p>
+      <div class="goal-buttons">
+        <button data-goal="100">100 очков</button>
+        <button data-goal="150">150 очков</button>
+        <button data-goal="200">200 очков</button>
+      </div>
+    </div>
+
+    <!-- Шаг 4: Игровой интерфейс -->
+    <div id="game-section" class="section hidden">
+      <h1 id="round-display">Раунд 1</h1>
+
+      <div class="players-container" id="players-container">
+        <!-- Игроки по горизонтали -->
+      </div>
+
+      <div class="round-controls">
+        <button id="end-round">Закончить раунд</button>
+      </div>
+    </div>
+
+    <!-- Шаг 5: Экран победы -->
+    <div id="winner-section" class="section hidden">
+      <h1>🎉 Победитель: <span id="winner-name"></span>!</h1>
+      <div id="game-stats"></div>
+      <button id="play-again">Играть снова</button>
+    </div>
+  </div>
+
+  <script src="domino-counter.js"></script>
+</body>
+</html>
